@@ -69,5 +69,5 @@ este motor.**
 ## Pendiente
 
 - Buscar cómo acelerar hifisampler.
-- Versión para Linux: `src/original.rs` solo carga la biblioteca original en Windows.
+- Versión para Linux: los pasos están en [CONTINUAR.md](CONTINUAR.md).
 - Acelerar el cálculo del tono la primera vez que se usa cada grabación.

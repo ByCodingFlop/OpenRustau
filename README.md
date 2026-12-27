@@ -55,6 +55,12 @@ son. Si algún cálculo falla, esa parte queda en silencio y el motivo se anota 
 
 ## Instalación (Windows x64)
 
+Lo más fácil es descargar `OpenRustau-win-x64.zip` desde
+[Releases](https://github.com/ByCodingFlop/OpenRustau/releases), descomprimirlo y
+abrir `OpenRustau.exe`. No puede estar abierto a la vez que OpenUtau.
+
+### Compilar solo el motor
+
 Hace falta tener OpenUtau instalado. El script crea una copia aparte, con su
 acceso directo "OpenRustau", y no modifica la instalación original. La copia
 comparte con ella las voces, las preferencias y la caché: después de cambiar de
