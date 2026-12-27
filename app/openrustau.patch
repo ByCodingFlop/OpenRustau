@@ -1,0 +1,561 @@
+diff --git a/OpenUtau/Colors/Brushes.axaml b/OpenUtau/Colors/Brushes.axaml
+index b454c4c..11d2893 100644
+--- a/OpenUtau/Colors/Brushes.axaml
++++ b/OpenUtau/Colors/Brushes.axaml
+@@ -152,13 +152,13 @@
+   <SolidColorBrush x:Key="AccentBrush3Semi"
+                    Color="{DynamicResource AccentColor3}" Opacity="0.5" />
+   <SolidColorBrush x:Key="SelectedTrackAccentBrush"
+-                   Color="#4EA6EA" />
++                   Color="#F74C00" />
+   <SolidColorBrush x:Key="SelectedTrackAccentLightBrush"
+-                   Color="#90CAF9" />
++                   Color="#FF8A50" />
+   <SolidColorBrush x:Key="SelectedTrackAccentLightBrushSemi"
+-                   Color="#90CAF9" Opacity="0.5"/>
++                   Color="#FF8A50" Opacity="0.5"/>
+   <SolidColorBrush x:Key="SelectedTrackAccentDarkBrush"
+-                   Color="#1E88E5" />
++                   Color="#C23B00" />
+   <SolidColorBrush x:Key="SelectedTrackCenterKeyBrush"
+                    Color="#C8E5FC" />
+   <SolidColorBrush x:Key="WarningBrush"
+diff --git a/OpenUtau/Colors/CustomTheme.axaml b/OpenUtau/Colors/CustomTheme.axaml
+index 7342a1b..c0e01a0 100644
+--- a/OpenUtau/Colors/CustomTheme.axaml
++++ b/OpenUtau/Colors/CustomTheme.axaml
+@@ -16,17 +16,17 @@
+   <Color x:Key="BorderColor">#707070</Color>
+   <Color x:Key="BorderColorPointerOver">#B0B0B0</Color>
+ 
+-  <Color x:Key="SystemAccentColor">#4EA6EA</Color>
++  <Color x:Key="SystemAccentColor">#F74C00</Color>
+   <!-- PointerOver -->
+-  <Color x:Key="SystemAccentColorLight1">#90CAF9</Color>
++  <Color x:Key="SystemAccentColorLight1">#FF8A50</Color>
+   <!-- Pressed -->
+-  <Color x:Key="SystemAccentColorDark1">#1E88E5</Color>
++  <Color x:Key="SystemAccentColorDark1">#C23B00</Color>
+ 
+   <Color x:Key="NeutralAccentColor">#ADA1B3</Color>
+   <Color x:Key="NeutralAccentColorPointerOver">#948A99</Color>
+-  <Color x:Key="AccentColor1">#4EA6EA</Color>
+-  <Color x:Key="AccentColor2">#FF679D</Color>
+-  <Color x:Key="AccentColor3">#E62E6E</Color>
++  <Color x:Key="AccentColor1">#F74C00</Color>
++  <Color x:Key="AccentColor2">#FFA94D</Color>
++  <Color x:Key="AccentColor3">#E67700</Color>
+   
+   <Color x:Key="TickLineColor">#AFA3B5</Color>
+   <Color x:Key="BarNumberColor">#AFA3B5</Color>
+@@ -36,13 +36,13 @@
+   <!--Keyboard Background-->
+   <Color x:Key="WhiteKeyColorLeft">Transparent</Color>
+   <Color x:Key="WhiteKeyColorRight">Transparent</Color>
+-  <Color x:Key="WhiteKeyNameColor">#FF347c</Color>
++  <Color x:Key="WhiteKeyNameColor">#F74C00</Color>
+ 
+-  <Color x:Key="CenterKeyColorLeft">#FFDDE6</Color>
+-  <Color x:Key="CenterKeyColorRight">#FFCEDC</Color>
+-  <Color x:Key="CenterKeyNameColor">#FF347C</Color>
++  <Color x:Key="CenterKeyColorLeft">#FFE8DA</Color>
++  <Color x:Key="CenterKeyColorRight">#FFD9C2</Color>
++  <Color x:Key="CenterKeyNameColor">#F74C00</Color>
+ 
+-  <Color x:Key="BlackKeyColorLeft">#FF71A3</Color>
+-  <Color x:Key="BlackKeyColorRight">#FF347C</Color>
++  <Color x:Key="BlackKeyColorLeft">#FF8A50</Color>
++  <Color x:Key="BlackKeyColorRight">#F74C00</Color>
+   <Color x:Key="BlackKeyNameColor">#FFFFFF</Color>
+ </ResourceDictionary>
+diff --git a/OpenUtau/Colors/CustomTheme.axaml.cs b/OpenUtau/Colors/CustomTheme.axaml.cs
+index f889431..a6df3cf 100644
+--- a/OpenUtau/Colors/CustomTheme.axaml.cs
++++ b/OpenUtau/Colors/CustomTheme.axaml.cs
+@@ -137,15 +137,15 @@ public class ThemeYaml {
+         public string BorderColor = "#707070";
+         public string BorderColorPointerOver = "#B0B0B0";
+ 
+-        public string SystemAccentColor = "#4EA6EA";
+-        public string SystemAccentColorLight1 = "#90CAF9";
+-        public string SystemAccentColorDark1 = "#1E88E5";
++        public string SystemAccentColor = "#F74C00";
++        public string SystemAccentColorLight1 = "#FF8A50";
++        public string SystemAccentColorDark1 = "#C23B00";
+ 
+         public string NeutralAccentColor = "#ADA1B3";
+         public string NeutralAccentColorPointerOver = "#948A99";
+-        public string AccentColor1 = "#4EA6EA";
+-        public string AccentColor2 = "#FF679D";
+-        public string AccentColor3 = "#E62E6E";
++        public string AccentColor1 = "#F74C00";
++        public string AccentColor2 = "#FFA94D";
++        public string AccentColor3 = "#E67700";
+ 
+         public string TickLineColor = "#AFA3B5";
+         public string BarNumberColor = "#AFA3B5";
+@@ -154,14 +154,14 @@ public class ThemeYaml {
+ 
+         public string WhiteKeyColorLeft = "Transparent";
+         public string WhiteKeyColorRight = "Transparent";
+-        public string WhiteKeyNameColor = "#FF347c";
++        public string WhiteKeyNameColor = "#F74C00";
+             
+-        public string CenterKeyColorLeft = "#FFDDE6";
+-        public string CenterKeyColorRight = "#FFCEDC";
+-        public string CenterKeyNameColor = "#FF347C";
++        public string CenterKeyColorLeft = "#FFE8DA";
++        public string CenterKeyColorRight = "#FFD9C2";
++        public string CenterKeyNameColor = "#F74C00";
+             
+-        public string BlackKeyColorLeft = "#FF71A3";
+-        public string BlackKeyColorRight = "#FF347C";
++        public string BlackKeyColorLeft = "#FF8A50";
++        public string BlackKeyColorRight = "#F74C00";
+         public string BlackKeyNameColor = "#FFFFFF";
+     }
+ }
+diff --git a/OpenUtau/Colors/DarkTheme.axaml b/OpenUtau/Colors/DarkTheme.axaml
+index 677afc0..d8f63b4 100644
+--- a/OpenUtau/Colors/DarkTheme.axaml
++++ b/OpenUtau/Colors/DarkTheme.axaml
+@@ -16,17 +16,17 @@
+   <Color x:Key="BorderColor">#544E60</Color>
+   <Color x:Key="BorderColorPointerOver">#878096</Color>
+ 
+-  <Color x:Key="SystemAccentColor">#4EA6EA</Color>
++  <Color x:Key="SystemAccentColor">#F74C00</Color>
+   <!-- PointerOver -->
+-  <Color x:Key="SystemAccentColorLight1">#90CAF9</Color>
++  <Color x:Key="SystemAccentColorLight1">#FF8A50</Color>
+   <!-- Pressed -->
+-  <Color x:Key="SystemAccentColorDark1">#1E88E5</Color>
++  <Color x:Key="SystemAccentColorDark1">#C23B00</Color>
+ 
+   <Color x:Key="NeutralAccentColor">#878096</Color>
+   <Color x:Key="NeutralAccentColorPointerOver">#B0ABBC</Color>
+-  <Color x:Key="AccentColor1">#4EA6EA</Color>
+-  <Color x:Key="AccentColor2">#FF679D</Color>
+-  <Color x:Key="AccentColor3">#E62E6E</Color>
++  <Color x:Key="AccentColor1">#F74C00</Color>
++  <Color x:Key="AccentColor2">#FFA94D</Color>
++  <Color x:Key="AccentColor3">#E67700</Color>
+ 
+   <Color x:Key="TickLineColor">#615B73</Color>
+   <Color x:Key="BarNumberColor">#B0ABBC</Color>
+@@ -36,13 +36,13 @@
+   <Color x:Key="WarningColor">#433519</Color>
+ 
+   <!--Keyboard Background-->
+-  <Color x:Key="WhiteKeyColorLeft">#CC527C</Color>
+-  <Color x:Key="WhiteKeyColorRight">#FF4D8B</Color>
++  <Color x:Key="WhiteKeyColorLeft">#C8571B</Color>
++  <Color x:Key="WhiteKeyColorRight">#FF7A33</Color>
+   <Color x:Key="WhiteKeyNameColor">#FFFFFF</Color>
+ 
+-  <Color x:Key="CenterKeyColorLeft">#CCA5B0</Color>
+-  <Color x:Key="CenterKeyColorRight">#FFCEDC</Color>
+-  <Color x:Key="CenterKeyNameColor">#FF4D8B</Color>
++  <Color x:Key="CenterKeyColorLeft">#CCAE9C</Color>
++  <Color x:Key="CenterKeyColorRight">#FFD9C2</Color>
++  <Color x:Key="CenterKeyNameColor">#FF7A33</Color>
+ 
+   <Color x:Key="BlackKeyColorLeft">Transparent</Color>
+   <Color x:Key="BlackKeyColorRight">Transparent</Color>
+diff --git a/OpenUtau/Colors/LightTheme.axaml b/OpenUtau/Colors/LightTheme.axaml
+index 0f19e5b..2fba3c8 100644
+--- a/OpenUtau/Colors/LightTheme.axaml
++++ b/OpenUtau/Colors/LightTheme.axaml
+@@ -16,17 +16,17 @@
+   <Color x:Key="BorderColor">#C4C4C4</Color>
+   <Color x:Key="BorderColorPointerOver">#B0B0B0</Color>
+ 
+-  <Color x:Key="SystemAccentColor">#4EA6EA</Color>
++  <Color x:Key="SystemAccentColor">#F74C00</Color>
+   <!-- PointerOver -->
+-  <Color x:Key="SystemAccentColorLight1">#90CAF9</Color>
++  <Color x:Key="SystemAccentColorLight1">#FF8A50</Color>
+   <!-- Pressed -->
+-  <Color x:Key="SystemAccentColorDark1">#1E88E5</Color>
++  <Color x:Key="SystemAccentColorDark1">#C23B00</Color>
+ 
+   <Color x:Key="NeutralAccentColor">#ADA1B3</Color>
+   <Color x:Key="NeutralAccentColorPointerOver">#948A99</Color>
+-  <Color x:Key="AccentColor1">#4EA6EA</Color>
+-  <Color x:Key="AccentColor2">#FF679D</Color>
+-  <Color x:Key="AccentColor3">#E62E6E</Color>
++  <Color x:Key="AccentColor1">#F74C00</Color>
++  <Color x:Key="AccentColor2">#FFA94D</Color>
++  <Color x:Key="AccentColor3">#E67700</Color>
+   
+   <Color x:Key="TickLineColor">#AFA3B5</Color>
+   <Color x:Key="BarNumberColor">#AFA3B5</Color>
+@@ -38,13 +38,13 @@
+   <!--Keyboard Background-->
+   <Color x:Key="WhiteKeyColorLeft">Transparent</Color>
+   <Color x:Key="WhiteKeyColorRight">Transparent</Color>
+-  <Color x:Key="WhiteKeyNameColor">#FF347c</Color>
++  <Color x:Key="WhiteKeyNameColor">#F74C00</Color>
+ 
+-  <Color x:Key="CenterKeyColorLeft">#FFDDE6</Color>
+-  <Color x:Key="CenterKeyColorRight">#FFCEDC</Color>
+-  <Color x:Key="CenterKeyNameColor">#FF347C</Color>
++  <Color x:Key="CenterKeyColorLeft">#FFE8DA</Color>
++  <Color x:Key="CenterKeyColorRight">#FFD9C2</Color>
++  <Color x:Key="CenterKeyNameColor">#F74C00</Color>
+ 
+-  <Color x:Key="BlackKeyColorLeft">#FF71A3</Color>
+-  <Color x:Key="BlackKeyColorRight">#FF347C</Color>
++  <Color x:Key="BlackKeyColorLeft">#FF8A50</Color>
++  <Color x:Key="BlackKeyColorRight">#F74C00</Color>
+   <Color x:Key="BlackKeyNameColor">#FFFFFF</Color>
+ </ResourceDictionary>
+diff --git a/OpenUtau/Program.cs b/OpenUtau/Program.cs
+index 78fb9d2..d57a8ba 100644
+--- a/OpenUtau/Program.cs
++++ b/OpenUtau/Program.cs
+@@ -24,7 +24,7 @@ public static void Main(string[] args) {
+             InitLogging();
+             string processName = Process.GetCurrentProcess().ProcessName;
+             if (processName != "dotnet") {
+-                var exists = Process.GetProcessesByName(processName).Count() > 1;
++                var exists = new[] { "OpenUtau", "OpenRustau" }.Sum(name => Process.GetProcessesByName(name).Length) > 1;
+                 if (exists) {
+                     Log.Information($"Process {processName} already open. Exiting.");
+                     return;
+diff --git a/OpenUtau/Strings/Strings.axaml b/OpenUtau/Strings/Strings.axaml
+index 3c039b4..e416caa 100644
+--- a/OpenUtau/Strings/Strings.axaml
++++ b/OpenUtau/Strings/Strings.axaml
+@@ -167,8 +167,10 @@
+ 
+   <system:String x:Key="dialogs.about.caption">About OpenUTAU</system:String>
+   <system:String x:Key="dialogs.about.message">
++OpenRustau is an unofficial version of OpenUtau with a rendering engine written in Rust.
++
+ OpenUtau aims to be an open source editing environment for UTAU community, with a modern user experience and intelligent phonological support. Visit us on Github.</system:String>
+-  <system:String x:Key="dialogs.exitsave.caption">Exit OpenUtau</system:String>
++  <system:String x:Key="dialogs.exitsave.caption">Exit OpenRustau</system:String>
+   <system:String x:Key="dialogs.exitsave.message">The current project contains unsaved changes. Do you want to save it?</system:String>
+   <system:String x:Key="dialogs.export.caption">Export</system:String>
+   <system:String x:Key="dialogs.export.savefirst">Save project file first</system:String>
+@@ -471,7 +473,7 @@ Do you want to continue by splitting at the nearest position after current playh
+   <system:String x:Key="menu.file.saveas">Save As...</system:String>
+   <system:String x:Key="menu.file.savetemplate">Save Template...</system:String>
+   <system:String x:Key="menu.help">Help</system:String>
+-  <system:String x:Key="menu.help.about">About OpenUtau</system:String>
++  <system:String x:Key="menu.help.about">About OpenRustau</system:String>
+   <system:String x:Key="menu.help.checkupdate">Check Update</system:String>
+   <system:String x:Key="menu.help.logslocation">Open Logs Location</system:String>
+   <system:String x:Key="menu.help.reportissue">Report Issue</system:String>
+diff --git a/OpenUtau/Strings/Strings.es-ES.axaml b/OpenUtau/Strings/Strings.es-ES.axaml
+index 91d565a..66390ab 100644
+--- a/OpenUtau/Strings/Strings.es-ES.axaml
++++ b/OpenUtau/Strings/Strings.es-ES.axaml
+@@ -101,10 +101,12 @@
+   <system:String x:Key="debug.copylog">Copiar Registro</system:String>
+   <system:String x:Key="debug.reverselogorder">Invertir orden de Registros</system:String>
+ 
+-  <system:String x:Key="dialogs.about.caption">Acerca de OpenUTAU</system:String>
++  <system:String x:Key="dialogs.about.caption">Acerca de OpenRustau</system:String>
+   <system:String x:Key="dialogs.about.message">
++OpenRustau es una versión no oficial de OpenUtau con un motor de render escrito en Rust.
++
+ OpenUtau busca ser un entorno de edición de código fuente libre para la comunidad de UTAU, junto a una moderna experiencia de usuario y soporte inteligente fonológico. Visita el proyecto en Github</system:String>
+-  <system:String x:Key="dialogs.exitsave.caption">Cerrar OpenUTAU</system:String>
++  <system:String x:Key="dialogs.exitsave.caption">Cerrar OpenRustau</system:String>
+   <system:String x:Key="dialogs.exitsave.message">El proyecto actual contiene archivos sin guardar. ¿Quieres guardarlos?</system:String>
+   <system:String x:Key="dialogs.export.caption">Exportar</system:String>
+   <system:String x:Key="dialogs.export.savefirst">Guarde el archivo del proyecto antes.</system:String>
+@@ -314,7 +316,7 @@ Do you want to continue by splitting at the nearest position after current playh
+   <system:String x:Key="menu.file.saveas">Guardar como...</system:String>
+   <system:String x:Key="menu.file.savetemplate">Guardar Plantilla...</system:String>
+   <system:String x:Key="menu.help">Ayuda</system:String>
+-  <system:String x:Key="menu.help.about">Acerca de OpenUTAU</system:String>
++  <system:String x:Key="menu.help.about">Acerca de OpenRustau</system:String>
+   <system:String x:Key="menu.help.checkupdate">Comprobar Actualización</system:String>
+   <system:String x:Key="menu.help.logslocation">Abrir Localización de Registros</system:String>
+   <system:String x:Key="menu.help.reportissue">Reportar Problema</system:String>
+diff --git a/OpenUtau/ViewModels/MainWindowViewModel.cs b/OpenUtau/ViewModels/MainWindowViewModel.cs
+index b7ce93e..2b44d6a 100644
+--- a/OpenUtau/ViewModels/MainWindowViewModel.cs
++++ b/OpenUtau/ViewModels/MainWindowViewModel.cs
+@@ -94,7 +94,7 @@ public string AppVersion {
+                 Version? version = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version;
+                 string suffix = Core.Util.ReleaseChannel.FromVersion(version) is { } channel
+                     ? $" ({channel})" : string.Empty;
+-                return $"OpenUtau v{version}{suffix}";
++                return $"OpenRustau v{version}{suffix}";
+             }
+         }
+         [Reactive] public partial double Progress { get; set; }
+diff --git a/OpenUtau/ViewModels/UpdaterViewModel.cs b/OpenUtau/ViewModels/UpdaterViewModel.cs
+index 5db11db..a90d9ad 100644
+--- a/OpenUtau/ViewModels/UpdaterViewModel.cs
++++ b/OpenUtau/ViewModels/UpdaterViewModel.cs
+@@ -81,7 +81,13 @@ public UpdaterViewModel() {
+             Init();
+         }
+ 
++        static readonly bool UpdatesEnabled = false;
++
+         public static async Task<SparkleUpdater?> NewUpdaterAsync() {
++            // OpenUtau releases would replace OpenRustau, so they are never offered.
++            if (!UpdatesEnabled) {
++                return null;
++            }
+             try {
+                 var release = await SelectRelease();
+                 if (release == null) {
+diff --git a/OpenUtau.Core/Render/Worldline.cs b/OpenUtau.Core/Render/Worldline.cs
+index 5963bdb..0078b16 100644
+--- a/OpenUtau.Core/Render/Worldline.cs
++++ b/OpenUtau.Core/Render/Worldline.cs
+@@ -2,6 +2,7 @@
+ using System.Collections.Generic;
+ using System.IO;
+ using System.Linq;
++using System.Numerics;
+ using System.Runtime.ExceptionServices;
+ using System.Runtime.InteropServices;
+ using System.Threading;
+@@ -406,6 +407,103 @@ static int GetFlag(ResamplerItem item, string name, int defaultValue) {
+             return flag != null && flag.Item2.HasValue ? flag.Item2.Value : defaultValue;
+         }
+ 
++        /// <summary>Row i of a frames x bins array.</summary>
++        static unsafe Span<double> Row(NDArray a, int i) {
++            int width = a.shape[1];
++            if ((uint)i >= (uint)a.shape[0]) {
++                throw new ArgumentOutOfRangeException(nameof(i));
++            }
++            return new Span<double>(a.Data<double>().Address + (long)i * width, width);
++        }
++
++        /// <summary>output = x * (1 - t) + y * t, or a copy of x when y is the same row.</summary>
++        static void MixRows(ReadOnlySpan<double> x, ReadOnlySpan<double> y, double t, Span<double> output) {
++            if (x == y) {
++                x.CopyTo(output);
++                return;
++            }
++            WeightedSum(x, 1.0 - t, y, t, output);
++        }
++
++        /// <summary>output = x * a + y * b. The output may be one of the inputs.</summary>
++        static void WeightedSum(ReadOnlySpan<double> x, double a, ReadOnlySpan<double> y, double b, Span<double> output) {
++            int n = output.Length;
++            x = x[..n];
++            y = y[..n];
++            int k = 0;
++            for (; k <= n - Vector<double>.Count; k += Vector<double>.Count) {
++                (new Vector<double>(x[k..]) * a + new Vector<double>(y[k..]) * b).CopyTo(output[k..]);
++            }
++            for (; k < n; ++k) {
++                output[k] = x[k] * a + y[k] * b;
++            }
++        }
++
++        /// <summary>
++        /// Samples and f0 of the source files in use. A voicebank without .frq files has its f0
++        /// estimated from the whole file, which takes longer than rendering the note.
++        /// </summary>
++        static class SourceCache {
++            const long MaxBytes = 256L << 20;
++
++            sealed class Entry {
++                public string stamp = string.Empty;
++                public Lazy<(float[] samples, double[] f0)> value = null!;
++                public long bytes;
++                public long lastUse;
++            }
++
++            static readonly Dictionary<(string, int, int, int), Entry> entries = new();
++            static long clock;
++
++            public static (float[] samples, double[] f0) Get(string file, AnalysisConfig cfg) {
++                var key = (file, cfg.fs, cfg.hop_size, cfg.fft_size);
++                string stamp = Stamp(file) + Stamp(VoicebankFiles.GetFrqFile(file));
++                Entry? entry;
++                lock (entries) {
++                    if (!entries.TryGetValue(key, out entry) || entry.stamp != stamp) {
++                        entry = new Entry { stamp = stamp, value = new(() => Load(file, cfg)) };
++                        entries[key] = entry;
++                    }
++                    entry.lastUse = ++clock;
++                }
++                try {
++                    var value = entry.value.Value;
++                    lock (entries) {
++                        entry.bytes = value.samples.LongLength * sizeof(float) + value.f0.LongLength * sizeof(double);
++                        while (entries.Count > 1 && entries.Values.Sum(e => e.bytes) > MaxBytes) {
++                            entries.Remove(entries.MinBy(e => e.Value.lastUse).Key);
++                        }
++                    }
++                    return value;
++                } catch {
++                    lock (entries) {
++                        if (entries.TryGetValue(key, out var current) && current == entry) {
++                            entries.Remove(key);
++                        }
++                    }
++                    throw;
++                }
++            }
++
++            static string Stamp(string file) {
++                var info = new FileInfo(file);
++                return info.Exists ? $"{info.LastWriteTimeUtc.Ticks},{info.Length};" : ";";
++            }
++
++            static (float[], double[]) Load(string file, AnalysisConfig cfg) {
++                float[] samples;
++                using (var waveStream = Wave.OpenFile(file)) {
++                    // GetSamples resamples to 44.1 kHz, the rate .frq files are timed in too.
++                    samples = Wave.GetSamples(waveStream.ToSampleProvider().ToMono(1, 0));
++                }
++                if (samples.Length == 0) {
++                    throw new Exception($"Empty samples in {file}.");
++                }
++                return (samples, SourceF0(file, samples, cfg));
++            }
++        }
++
+         class SynthSegment {
+             public readonly AnalysisConfig config;
+             public NDArray f0;
+@@ -461,16 +559,8 @@ public SynthSegment(AnalysisConfig cfg, ResamplerItem item) : this(cfg, item, fo
+             SynthSegment(AnalysisConfig cfg, ResamplerItem item, bool forResampler, Hnsep? hnsep) {
+                 const int fs = 44100;
+                 config = cfg;
+-                float[] samples = new float[0];
+-                using (var waveStream = Wave.OpenFile(item.inputFile)) {
+-                    // GetSamples resamples to 44.1 kHz, the rate .frq files are timed in too.
+-                    samples = Wave.GetSamples(waveStream.ToSampleProvider().ToMono(1, 0)).ToArray();
+-                }
+-                if (samples.Length == 0) {
+-                    throw new Exception($"Empty samples in {item.inputFile}.");
+-                }
+-
+-                var f0Src = SourceF0(item.inputFile, samples, cfg);
++                // Shared with other notes: not to be written to.
++                var (samples, f0Src) = SourceCache.Get(item.inputFile, cfg);
+ 
+                 int srcStartFrame = (int)(item.offset / cfg.frame_ms);
+                 srcStartFrame = Math.Max(0, srcStartFrame);
+@@ -578,26 +668,16 @@ public SynthSegment(AnalysisConfig cfg, ResamplerItem item) : this(cfg, item, fo
+                     double pos = Math.Max(0, Math.Min(tDst[i], f0Src.Length - 1.0));
+                     int index = (int)Math.Floor(pos);
+                     double frac = pos - index;
+-                    if (index + 1 < f0Src.Length) {
+-                        f0Dst[i] = f0Src[index] * (1.0 - frac) + f0Src[index + 1] * frac;
+-                        spEnvDst[i] = spEnvSrc[index] * (1.0 - frac) + spEnvSrc[index + 1] * frac;
+-                        apDst[i] = apSrc[index] * (1.0 - frac) + apSrc[index + 1] * frac;
+-                        if (spEnvHarmonicDst is not null) {
+-                            spEnvHarmonicDst[i] = spEnvHarmonicSrc![index] * (1.0 - frac) + spEnvHarmonicSrc[index + 1] * frac;
+-                        }
+-                        if (rdDst is not null) {
+-                            rdDst[i] = rdSrc![Math.Min(index, rdSrc.Length - 1)] * (1.0 - frac) + rdSrc[Math.Min(index + 1, rdSrc.Length - 1)] * frac;
+-                        }
+-                    } else {
+-                        f0Dst[i] = f0Src[index];
+-                        spEnvDst[i] = spEnvSrc[index];
+-                        apDst[i] = apSrc[index];
+-                        if (spEnvHarmonicDst is not null) {
+-                            spEnvHarmonicDst[i] = spEnvHarmonicSrc![index];
+-                        }
+-                        if (rdDst is not null) {
+-                            rdDst[i] = rdSrc![Math.Min(index, rdSrc.Length - 1)];
+-                        }
++                    int next = index + 1 < f0Src.Length ? index + 1 : index;
++                    f0Dst[i] = next == index ? f0Src[index] : f0Src[index] * (1.0 - frac) + f0Src[next] * frac;
++                    MixRows(Row(spEnvSrc, index), Row(spEnvSrc, next), frac, Row(spEnvDst, i));
++                    MixRows(Row(apSrc, index), Row(apSrc, next), frac, Row(apDst, i));
++                    if (spEnvHarmonicDst is not null) {
++                        MixRows(Row(spEnvHarmonicSrc!, index), Row(spEnvHarmonicSrc!, next), frac, Row(spEnvHarmonicDst, i));
++                    }
++                    if (rdDst is not null) {
++                        double rd0 = rdSrc![Math.Min(index, rdSrc.Length - 1)];
++                        rdDst[i] = next == index ? rd0 : rd0 * (1.0 - frac) + rdSrc[Math.Min(next, rdSrc.Length - 1)] * frac;
+                     }
+                 }
+ 
+@@ -694,13 +774,22 @@ public void SetCurves(
+             }
+ 
+             public (int, NDArray, NDArray, NDArray) SynthFeatures() {
++                var (totalFrames, f0, spEnv, ap) = BlendSegments();
++                int spSize = config.fft_size / 2 + 1;
++                return (totalFrames, np.array(f0), np.array(spEnv).reshape(totalFrames, spSize),
++                    np.array(ap).reshape(totalFrames, spSize));
++            }
++
++            (int, double[], double[], double[]) BlendSegments() {
+                 AnalyzeRequests();
+                 int spSize = config.fft_size / 2 + 1;
+                 int totalFrames = segments.Max(s => s.p4) + 1;
+-                NDArray f0Out = np.zeros<double>(totalFrames);
+-                NDArray spEnvOut = np.full<double>(1e-12, new int[] { totalFrames, spSize });
+-                NDArray apOut = np.full<double>(1.0, new int[] { totalFrames, spSize });
+-                NDArray dirty = np.zeros<int>(totalFrames);
++                var f0Out = new double[totalFrames];
++                var spEnvOut = new double[totalFrames * spSize];
++                var apOut = new double[totalFrames * spSize];
++                var dirty = new bool[totalFrames];
++                Array.Fill(spEnvOut, 1e-12);
++                Array.Fill(apOut, 1.0);
+ 
+                 for (int i = 0; i < segments.Count; ++i) {
+                     var segment = segments[i];
+@@ -712,28 +801,29 @@ public void SetCurves(
+                             weight = (double)(segment.p4 - j) / (segment.p4 - segment.p3);
+                         }
+                         int segIdx = segment.skipFrames + j - segment.p0;
+-                        if (dirty.GetAtIndex<int>(j) == 0 || weight > 0.5) {
+-                            f0Out[j] = segment.f0[segIdx];
++                        if (!dirty[j] || weight > 0.5) {
++                            f0Out[j] = segment.f0.GetAtIndex<double>(segIdx);
+                         }
+-                        spEnvOut[j] = spEnvOut[j] + segment.spEnv[segIdx] * weight;
+-                        double wa = dirty.GetAtIndex<int>(j) == 0 ? 0.0 : (1.0 - weight);
+-                        double wb = dirty.GetAtIndex<int>(j) == 0 ? 1.0 : weight;
+-                        apOut[j] = apOut[j] * wa + segment.ap[segIdx] * wb;
+-                        dirty[j] = 1;
++                        var sp = spEnvOut.AsSpan(j * spSize, spSize);
++                        WeightedSum(sp, 1.0, Row(segment.spEnv, segIdx), weight, sp);
++                        var ap = apOut.AsSpan(j * spSize, spSize);
++                        WeightedSum(ap, dirty[j] ? 1.0 - weight : 0.0, Row(segment.ap, segIdx), dirty[j] ? weight : 1.0, ap);
++                        dirty[j] = true;
+                     }
+                 }
+ 
+                 // Repeat the last frame; the wavtool fades the phrase out.
+                 if (totalFrames >= 2) {
+                     f0Out[totalFrames - 1] = f0Out[totalFrames - 2];
+-                    spEnvOut[totalFrames - 1] = spEnvOut[totalFrames - 2];
+-                    apOut[totalFrames - 1] = apOut[totalFrames - 2];
++                    int last = totalFrames - 1;
++                    Array.Copy(spEnvOut, (last - 1) * spSize, spEnvOut, last * spSize, spSize);
++                    Array.Copy(apOut, (last - 1) * spSize, apOut, last * spSize, spSize);
+                 }
+ 
+                 if (f0Curve != null) {
+                     var f0Fit = FitCurve(f0Curve, totalFrames, 0);
+                     for (int i = 0; i < totalFrames; ++i) {
+-                        if (f0Out.GetAtIndex<double>(i) > config.f0_floor) {
++                        if (f0Out[i] > config.f0_floor) {
+                             f0Out[i] = f0Fit[i];
+                         }
+                     }
+@@ -747,11 +837,8 @@ public float[] Synth() {
+                 if (segments.Count == 0) {
+                     return new float[0];
+                 }
+-                var (totalFrames, f0Out, spEnvOut, apOut) = SynthFeatures();
++                var (totalFrames, f0Array, spEnvArray, apArray) = BlendSegments();
+                 int spSize = config.fft_size / 2 + 1;
+-                double[] f0Array = f0Out.ToArray<double>();
+-                double[] spEnvArray = spEnvOut.ToArray<double>();
+-                double[] apArray = apOut.ToArray<double>();
+                 double[] samples = WorldSynthesis(
+                     f0Array,
+                     spEnvArray, false, spSize,
